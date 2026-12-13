@@ -15,25 +15,25 @@ const CATEGORIES: Record<
     rotiManis: {
         title: "Roti Manis",
         subtitle: "Isian cokelat lumer, keju, dan krim klasik",
-        image: "/images/categories/roti-manis.jpg",
+        image: "/images/catalogcategories/roti-manis.jpg",
         href: "#katalog",
     },
     rotiTawar: {
         title: "Roti Tawar",
         subtitle: "Tekstur lembut berserat untuk sarapan keluarga",
-        image: "/images/categories/roti-tawar.jpg",
+        image: "/images/catalogcategories/roti-tawar.jpg",
         href: "#katalog",
     },
     kuePastri: {
         title: "Kue & Pastri",
         subtitle: "Croissant mentega berlapis & brownies panggang",
-        image: "/images/categories/kue-dan-pastri.jpg",
+        image: "/images/catalogcategories/kue-dan-pastri.jpg",
         href: "#katalog",
     },
     suplaiMitra: {
         title: "Suplai Mitra",
         subtitle: "Paket burger bun & roti grosir untuk kafe",
-        image: "/images/categories/suplai-mitra.jpg",
+        image: "/images/catalogcategories/suplai-mitra.jpg",
         href: "#kemitraan",
     },
 };

@@ -72,7 +72,7 @@ export function PartnershipSection() {
                     <div className="relative z-20 mx-auto mt-14 -mb-20 w-64 sm:-mb-28 sm:w-80 md:-mb-32 md:w-96">
                         <div className="aspect-[4/3] w-full overflow-hidden bg-stone-300">
                             <img
-                                src="/images/categories/suplai-mitra.jpg"
+                                src="/images/catalogcategories/suplai-mitra.jpg"
                                 alt="Paket suplai roti untuk mitra kafe dan kedai kopi"
                                 className="h-full w-full object-cover"
                             />
