@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ShoppingBag, Search } from "lucide-react";
+import { KatalogOilButton } from "@/components/ui/KatalogOilButton";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -59,13 +60,7 @@ export function Navbar() {
 
         {/* Kanan: Tombol Katalog & Ikon Pencarian */}
         <div className="flex items-center gap-5">
-          <Link
-            href="/katalog"
-            className="inline-flex items-center gap-2.5 rounded-full bg-terracotta px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-90 md:text-sm"
-          >
-            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-            <span>Katalog Roti</span>
-          </Link>
+          <KatalogOilButton />
 
           <button
             type="button"

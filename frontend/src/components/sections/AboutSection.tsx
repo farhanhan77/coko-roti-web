@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const TESTIMONIALS = [
@@ -70,8 +70,69 @@ function BakeryEmblem({ className = "h-12 w-12" }: { className?: string }) {
     );
 }
 
+interface CursorNavButtonProps {
+    onClick: () => void;
+    label: string;
+    children: React.ReactNode;
+}
+
+function CursorNavButton({ onClick, label, children }: CursorNavButtonProps) {
+    const [coords, setCoords] = useState({ x: 50, y: 50 });
+    const [isHovered, setIsHovered] = useState(false);
+    const [isPressed, setIsPressed] = useState(false);
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        setCoords({ x, y });
+    };
+
+    return (
+        <button
+            type="button"
+            onClick={onClick}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => {
+                setIsHovered(false);
+                setIsPressed(false);
+            }}
+            onMouseMove={handleMouseMove}
+            onMouseDown={() => setIsPressed(true)}
+            onMouseUp={() => setIsPressed(false)}
+            aria-label={label}
+            style={{
+                background: isPressed
+                    ? "#0E2A47"
+                    : isHovered
+                        ? `radial-gradient(circle at ${coords.x}% ${coords.y}%, #D96B43 0%, #B85032 68%)`
+                        : "rgba(243, 239, 230, 0.85)",
+            }}
+            className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-200 select-none ${isPressed
+                    ? "scale-90 border-navy text-cream"
+                    : isHovered
+                        ? "scale-105 border-terracotta text-cream"
+                        : "border-stone-400 text-charcoal"
+                }`}
+        >
+            {children}
+        </button>
+    );
+}
+
 export function AboutSection() {
     const [featuredIndex, setFeaturedIndex] = useState(1);
+
+    // Slide otomatis berkelanjutan (kiri ke kanan) setiap 4 detik
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setFeaturedIndex((prev) =>
+                prev === 0 ? TESTIMONIALS.length - 1 : prev - 1
+            );
+        }, 4000);
+
+        return () => clearInterval(timer);
+    }, [featuredIndex]);
 
     const handlePrev = () => {
         setFeaturedIndex((prev) =>
@@ -90,7 +151,23 @@ export function AboutSection() {
 
     return (
         <section id="tentang-kami" className="w-full bg-cream text-charcoal">
-            {/* BLOK 1: SPLIT 50/50 (KIRI SOLID NAVY, KANAN FOTO DAPUR PENUH) */}
+            <style>{`
+        @keyframes slide-ltr-smooth {
+          0% {
+            opacity: 0.25;
+            transform: translateX(-28px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+        .animate-slide-ltr {
+          animation: slide-ltr-smooth 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+      `}</style>
+
+            {/* BLOK 1: SPLIT 50/50 */}
             <div className="grid min-h-[640px] w-full grid-cols-1 lg:grid-cols-2">
                 <div className="flex flex-col justify-between bg-navy px-8 py-14 text-cream sm:px-14 sm:py-16 lg:px-20 lg:py-20">
                     <div>
@@ -132,7 +209,7 @@ export function AboutSection() {
                 </div>
             </div>
 
-            {/* BLOK 2: TESTIMONI ASIMETRIS DENGAN ILUSTRASI BESAR DI KIRI TANPA GARIS BATAS */}
+            {/* BLOK 2: TESTIMONI ASIMETRIS */}
             <div className="relative w-full overflow-hidden">
                 <div
                     aria-hidden="true"
@@ -174,8 +251,12 @@ export function AboutSection() {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-                        <div className="divide-y divide-stone-300 border-t border-b border-stone-300 lg:col-span-7">
+                    <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-10">
+                        {/* Dua Testimoni Samping */}
+                        <div
+                            key={`side-${featuredIndex}`}
+                            className="animate-slide-ltr divide-y divide-stone-300 border-t border-b border-stone-300 lg:col-span-7"
+                        >
                             {sideReviews.map((review) => (
                                 <article
                                     key={review.id}
@@ -206,8 +287,12 @@ export function AboutSection() {
                             ))}
                         </div>
 
-                        <div className="flex flex-col justify-between lg:col-span-5 lg:pl-6">
-                            <div>
+                        {/* Testimoni Utama Kanan dengan Tinggi Kontainer Tetap agar Tombol Tidak Bergeser */}
+                        <div className="flex flex-col justify-between lg:col-span-5 lg:min-h-[470px] lg:pl-6">
+                            <div
+                                key={`featured-${featuredReview.id}`}
+                                className="animate-slide-ltr"
+                            >
                                 <div className="aspect-[16/10] w-full overflow-hidden bg-stone-200">
                                     <img
                                         src={featuredReview.image}
@@ -216,38 +301,38 @@ export function AboutSection() {
                                     />
                                 </div>
 
-                                <p className="mt-4 text-sm leading-relaxed text-charcoal/90">
+                                <p className="mt-4 min-h-[4.5rem] text-sm leading-relaxed text-charcoal/90">
                                     “{featuredReview.quote}”
                                 </p>
+                            </div>
 
-                                <div className="mt-3 flex items-center justify-between">
-                                    <div>
-                                        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-charcoal">
-                                            — {featuredReview.name}
-                                        </p>
-                                        <p className="mt-0.5 text-[11px] text-warm-gray">
-                                            {featuredReview.role}
-                                        </p>
-                                    </div>
+                            {/* Baris Bawah Terkunci di Dasar Kolom */}
+                            <div className="mt-4 flex items-center justify-between pt-2">
+                                <div
+                                    key={`meta-${featuredReview.id}`}
+                                    className="animate-slide-ltr pr-4"
+                                >
+                                    <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-charcoal">
+                                        — {featuredReview.name}
+                                    </p>
+                                    <p className="mt-0.5 text-[11px] text-warm-gray">
+                                        {featuredReview.role}
+                                    </p>
+                                </div>
 
-                                    <div className="flex items-center gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={handlePrev}
-                                            aria-label="Testimoni sebelumnya"
-                                            className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-400 bg-cream/80 text-charcoal transition-colors hover:border-charcoal"
-                                        >
-                                            <ChevronLeft className="h-4 w-4" />
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={handleNext}
-                                            aria-label="Testimoni berikutnya"
-                                            className="flex h-9 w-9 items-center justify-center rounded-full bg-terracotta text-cream transition-opacity hover:opacity-90"
-                                        >
-                                            <ChevronRight className="h-4 w-4" />
-                                        </button>
-                                    </div>
+                                <div className="flex shrink-0 items-center gap-2.5">
+                                    <CursorNavButton
+                                        onClick={handlePrev}
+                                        label="Testimoni sebelumnya"
+                                    >
+                                        <ChevronLeft className="h-4 w-4" />
+                                    </CursorNavButton>
+                                    <CursorNavButton
+                                        onClick={handleNext}
+                                        label="Testimoni berikutnya"
+                                    >
+                                        <ChevronRight className="h-4 w-4" />
+                                    </CursorNavButton>
                                 </div>
                             </div>
                         </div>

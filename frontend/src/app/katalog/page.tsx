@@ -3,6 +3,7 @@ import { CatalogHeader } from "@/components/sections/CatalogHeader";
 import { CatalogMarquee } from "@/components/sections/CatalogMarquee";
 import { ProductCatalog } from "@/components/sections/ProductCatalog";
 import { CatalogFooter } from "@/components/sections/CatalogFooter";
+import { Reveal } from "@/components/ui/Reveal";
 
 const TOP_MARQUEE_ITEMS = [
     "PANGGANG SEGAR SETIAP PUKUL 03.00 WIB",
@@ -24,22 +25,23 @@ export default function KatalogPage() {
             <Navbar />
             <CatalogHeader />
 
-            {/* Teks berjalan kanan ke kiri di bawah header */}
             <CatalogMarquee
                 items={TOP_MARQUEE_ITEMS}
                 direction="left"
                 variant="navy"
             />
 
-            <ProductCatalog />
+            <Reveal>
+                <ProductCatalog />
+            </Reveal>
 
-            {/* Teks berjalan kiri ke kanan di atas footer */}
             <CatalogMarquee
                 items={BOTTOM_MARQUEE_ITEMS}
                 direction="right"
                 variant="charcoal"
             />
 
+            {/* Footer katalog tampil default tanpa animasi muncul */}
             <CatalogFooter />
         </main>
     );
