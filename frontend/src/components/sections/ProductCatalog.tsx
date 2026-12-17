@@ -253,8 +253,8 @@ export function ProductCatalog() {
                                 type="button"
                                 onClick={() => setActiveCatIndex(idx)}
                                 className={`group flex flex-col items-center justify-between border p-5 transition-all duration-300 ${isActive
-                                    ? "border-navy bg-navy text-cream -translate-y-1"
-                                    : "border-stone-300 bg-white text-warm-gray hover:border-navy hover:bg-navy/5"
+                                        ? "border-navy bg-navy text-cream -translate-y-1"
+                                        : "border-stone-300 bg-white text-warm-gray hover:border-navy hover:bg-navy/5"
                                     }`}
                             >
                                 <div className="flex h-16 w-16 items-center justify-center overflow-hidden">
@@ -266,8 +266,8 @@ export function ProductCatalog() {
                                 </div>
                                 <span
                                     className={`mt-3.5 text-xs font-extrabold uppercase tracking-wider transition-colors duration-300 ${isActive
-                                        ? "text-cream"
-                                        : "text-warm-gray group-hover:text-navy"
+                                            ? "text-cream"
+                                            : "text-warm-gray group-hover:text-navy"
                                         }`}
                                 >
                                     {cat.label}
@@ -296,8 +296,8 @@ export function ProductCatalog() {
                                 onClick={() => setActiveCatIndex(idx)}
                                 aria-label={`Pilih kategori ${cat.label}`}
                                 className={`h-2 transition-all duration-300 ${idx === activeCatIndex
-                                    ? "w-5 bg-navy"
-                                    : "w-2 border border-navy/50 bg-transparent hover:bg-navy/30"
+                                        ? "w-5 bg-navy"
+                                        : "w-2 border border-navy/50 bg-transparent hover:bg-navy/30"
                                     }`}
                             />
                         ))}
@@ -314,7 +314,7 @@ export function ProductCatalog() {
                 </div>
             </section>
 
-            {/* 2. GRID PRODUK DENGAN ANIMASI WARNA NAVY SAAT DIARAHKAN KURSOR */}
+            {/* 2. GRID PRODUK DENGAN ANIMASI GELOMBANG BIRU NAVY */}
             <section
                 id="daftar-produk"
                 className="mx-auto mt-16 max-w-7xl px-6 md:px-10"
@@ -351,16 +351,35 @@ export function ProductCatalog() {
                         return (
                             <article
                                 key={product.id}
-                                className={`group flex flex-col justify-between border p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-navy hover:bg-navy hover:text-cream ${isSelected
-                                    ? "border-navy bg-navy text-cream"
-                                    : "border-stone-300 bg-white text-charcoal"
+                                className={`group cursor-hand-yellow relative flex flex-col justify-between overflow-hidden border bg-white p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-navy hover:text-cream ${isSelected
+                                        ? "border-navy text-cream"
+                                        : "border-stone-300 text-charcoal"
                                     }`}
                             >
-                                <div>
-                                    {/* Foto Produk Diperkecil (aspect-[16/10]) */}
+                                {/* Lapisan Gelombang Biru Navy Naik dari Bawah ke Atas */}
+                                <span
+                                    aria-hidden="true"
+                                    className={`pointer-events-none absolute inset-x-0 bottom-0 h-full text-navy transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${isSelected
+                                            ? "translate-y-0 opacity-100"
+                                            : "translate-y-[calc(100%+32px)] opacity-0 group-hover:translate-y-0 group-hover:opacity-100"
+                                        }`}
+                                >
+                                    <svg
+                                        viewBox="0 0 240 28"
+                                        preserveAspectRatio="none"
+                                        className="absolute -top-6 left-0 h-7 w-full fill-current"
+                                    >
+                                        <path d="M0,20 C24,2 48,26 76,12 C104,0 132,24 162,10 C190,-2 218,22 240,14 L240,28 L0,28 Z" />
+                                    </svg>
+                                    <span className="block h-full w-full bg-current" />
+                                </span>
+
+                                {/* Konten Atas (Foto, Nama, Rating, Deskripsi) */}
+                                <div className="relative z-10">
+                                    {/* Foto Produk */}
                                     <div
                                         onClick={() => setSelectedProduct(product)}
-                                        className="relative mx-auto aspect-[16/10] w-full cursor-pointer overflow-hidden bg-stone-100"
+                                        className="relative mx-auto aspect-[16/10] w-full overflow-hidden bg-stone-100"
                                     >
                                         <img
                                             src={product.image}
@@ -379,8 +398,8 @@ export function ProductCatalog() {
                                             onClick={() => setSelectedProduct(product)}
                                             aria-label={`Detail ${product.name}`}
                                             className={`p-1.5 transition-colors duration-300 ${isSelected
-                                                ? "bg-white/15 text-cream hover:bg-white/25"
-                                                : "bg-cream text-charcoal group-hover:bg-white/15 group-hover:text-cream"
+                                                    ? "bg-white/15 text-cream hover:bg-white/25"
+                                                    : "bg-cream text-charcoal group-hover:bg-white/15 group-hover:text-cream"
                                                 }`}
                                         >
                                             <Eye className="h-3.5 w-3.5" />
@@ -393,8 +412,8 @@ export function ProductCatalog() {
                                         <span className="font-bold">{product.rating}</span>
                                         <span
                                             className={`text-[11px] transition-colors duration-300 ${isSelected
-                                                ? "text-cream/80"
-                                                : "text-warm-gray group-hover:text-cream/80"
+                                                    ? "text-cream/80"
+                                                    : "text-warm-gray group-hover:text-cream/80"
                                                 }`}
                                         >
                                             • per {product.unit}
@@ -403,8 +422,8 @@ export function ProductCatalog() {
 
                                     <p
                                         className={`mt-2.5 text-xs leading-relaxed transition-colors duration-300 ${isSelected
-                                            ? "text-cream/90"
-                                            : "text-warm-gray group-hover:text-cream/90"
+                                                ? "text-cream/90"
+                                                : "text-warm-gray group-hover:text-cream/90"
                                             }`}
                                     >
                                         {product.shortDesc}
@@ -412,7 +431,7 @@ export function ProductCatalog() {
                                 </div>
 
                                 {/* Harga & Tombol Keranjang */}
-                                <div className="mt-5 flex items-center justify-between border-t border-current/15 pt-3">
+                                <div className="relative z-10 mt-5 flex items-center justify-between border-t border-current/15 pt-3">
                                     <p className="text-base font-extrabold transition-colors duration-300">
                                         Rp {product.price.toLocaleString("id-ID")}
                                     </p>

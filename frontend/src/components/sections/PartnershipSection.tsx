@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight, CheckCircle2, ChevronDown } from "lucide-react";
+import { WaveButton } from "@/components/ui/WaveButton";
 
 export function PartnershipSection() {
     const [isOpen, setIsOpen] = useState(false);
@@ -21,23 +22,8 @@ export function PartnershipSection() {
 
     return (
         <section id="kemitraan" className="w-full overflow-hidden bg-cream">
-            {/* WRAPPER AREA KREM ATAS + TIPOGRAFI RAKSASA DENGAN ORNAMEN KIRI */}
+            {/* WRAPPER AREA KREM ATAS + TIPOGRAFI RAKSASA */}
             <div className="relative w-full overflow-hidden">
-                {/* Ornamen Sketsa Roti Lanjutan di Sisi Kiri (Mentok ke Area Kemitraan) */}
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 hidden w-[620px] bg-repeat-y opacity-45 mix-blend-multiply lg:block xl:w-[780px]"
-                    style={{
-                        backgroundImage: "url('/images/patterns/backgroun23.jpg')",
-                        backgroundSize: "100% auto",
-                        backgroundPosition: "left top",
-                        WebkitMaskImage:
-                            "linear-gradient(to right, rgba(0,0,0,1) 32%, rgba(0,0,0,0) 92%)",
-                        maskImage:
-                            "linear-gradient(to right, rgba(0,0,0,1) 32%, rgba(0,0,0,0) 92%)",
-                    }}
-                />
-
                 {/* BAGIAN ATAS (KREM): Editorial Intro + Foto Overlapping */}
                 <div className="relative z-20 mx-auto max-w-7xl px-6 pt-16 md:px-10 md:pt-24">
                     <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-12">
@@ -68,13 +54,13 @@ export function PartnershipSection() {
                         </div>
                     </div>
 
-                    {/* Foto Roti di Tengah yang Menumpuk ke Kata Raksasa */}
+                    {/* Foto Etalase Roti di Tengah yang Menumpuk ke Kata Raksasa */}
                     <div className="relative z-20 mx-auto mt-14 -mb-20 w-64 sm:-mb-28 sm:w-80 md:-mb-32 md:w-96">
                         <div className="aspect-[4/3] w-full overflow-hidden bg-stone-300">
                             <img
                                 src="/images/catalogcategories/suplai-mitra.jpg"
-                                alt="Paket suplai roti untuk mitra kafe dan kedai kopi"
-                                className="h-full w-full object-cover"
+                                alt="Etalase suplai roti harian Coko Roti untuk mitra usaha"
+                                className="h-full w-full object-cover object-center"
                             />
                         </div>
                     </div>
@@ -85,13 +71,13 @@ export function PartnershipSection() {
                     aria-hidden="true"
                     className="relative z-10 w-full select-none overflow-hidden text-center leading-none"
                 >
-                    <p className="font-serif text-[17vw] font-black uppercase tracking-tighter text-charcoal leading-[0.82]">
+                    <p className="font-serif text-[17vw] font-black uppercase leading-[0.82] tracking-tighter text-charcoal">
                         KEMITRAAN
                     </p>
                 </div>
             </div>
 
-            {/* BAGIAN BAWAH (HITAM ARANG): Ajakan & Tombol Bulat Toggle Form */}
+            {/* BAGIAN BAWAH (HITAM ARANG): Ajakan & Tombol Toggle Form */}
             <div
                 id="form-kemitraan"
                 className="w-full bg-charcoal px-6 pt-16 pb-20 text-cream md:px-10 md:pt-20 md:pb-24"
@@ -111,7 +97,7 @@ export function PartnershipSection() {
                         pengiriman sampel roti.
                     </p>
 
-                    {/* Tombol Bulat Tanda Panah (v) di Tengah */}
+                    {/* Tombol Toggle Form */}
                     <div className="mt-8 flex justify-center">
                         <button
                             type="button"
@@ -132,7 +118,7 @@ export function PartnershipSection() {
                     </div>
                 </div>
 
-                {/* Form Hanya Muncul Saat Tombol Bulat Diklik */}
+                {/* Form Hanya Muncul Saat Tombol Diklik */}
                 {isOpen && (
                     <div className="mx-auto mt-10 max-w-2xl border border-white/15 bg-white/[0.03] p-6 sm:p-10">
                         {submitted ? (
@@ -255,13 +241,9 @@ export function PartnershipSection() {
                                 </div>
 
                                 <div className="pt-2 text-center">
-                                    <button
-                                        type="submit"
-                                        className="inline-flex items-center gap-2.5 rounded-full bg-cream px-8 py-3.5 text-xs font-bold uppercase tracking-widest text-charcoal transition-colors hover:bg-gold"
-                                    >
-                                        <span>Kirim Pengajuan Mitra</span>
-                                        <ArrowUpRight className="h-4 w-4" />
-                                    </button>
+                                    <WaveButton type="submit" variant="cream">
+                                        Kirim Pengajuan Mitra
+                                    </WaveButton>
                                 </div>
                             </form>
                         )}

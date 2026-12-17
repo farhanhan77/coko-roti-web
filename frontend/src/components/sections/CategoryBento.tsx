@@ -16,25 +16,25 @@ const CATEGORIES: Record<
         title: "Roti Manis",
         subtitle: "Isian cokelat lumer, keju, dan krim klasik",
         image: "/images/catalogcategories/roti-manis.jpg",
-        href: "#katalog",
+        href: "/#katalog",
     },
     rotiTawar: {
         title: "Roti Tawar",
         subtitle: "Tekstur lembut berserat untuk sarapan keluarga",
         image: "/images/catalogcategories/roti-tawar.jpg",
-        href: "#katalog",
+        href: "/#katalog",
     },
     kuePastri: {
         title: "Kue & Pastri",
         subtitle: "Croissant mentega berlapis & brownies panggang",
         image: "/images/catalogcategories/kue-dan-pastri.jpg",
-        href: "#katalog",
+        href: "/#katalog",
     },
     suplaiMitra: {
         title: "Suplai Mitra",
         subtitle: "Paket burger bun & roti grosir untuk kafe",
         image: "/images/catalogcategories/suplai-mitra.jpg",
-        href: "#kemitraan",
+        href: "/#kemitraan",
     },
 };
 
@@ -80,9 +80,13 @@ function BentoCard({
 
                 <span
                     aria-hidden="true"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold text-charcoal transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 >
-                    <ArrowUpRight className="h-5 w-5" />
+                    <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-terracotta text-cream transition-colors duration-300 group-hover:bg-gold group-hover:text-charcoal">
+                        {/* Panah awal: keluar menyerong ke kanan-atas */}
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-y-7 group-hover:translate-x-7" />
+                        {/* Panah baru: masuk menyerong dari kiri-bawah */}
+                        <ArrowUpRight className="absolute h-4 w-4 -translate-x-7 translate-y-7 transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0" />
+                    </span>
                 </span>
             </div>
         </Link>

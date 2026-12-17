@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { WaveButton } from "@/components/ui/WaveButton";
 
 const MENU_HIGHLIGHTS = [
   { name: "COKO LAVA BUN", weight: "90G", price: "RP 11.000" },
@@ -55,14 +56,10 @@ export function Hero() {
             <span className="block">OVEN</span>
             <span className="block">KAMI.</span>
           </h1>
+          <WaveButton href="/katalog" variant="navy">
+            Lihat Katalog
+          </WaveButton>
 
-          <Link
-            href="#katalog"
-            className="inline-flex items-center gap-3.5 rounded-full bg-gold px-8 py-4 text-sm font-bold uppercase tracking-wider text-charcoal transition-opacity hover:opacity-90 md:text-base"
-          >
-            <span>Jelajahi Roti</span>
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </Link>
         </div>
 
         {/* Pojok Kanan Bawah: Struk Menu & Harga Bergaya Bakery */}

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ShoppingBag, Search } from "lucide-react";
-import { KatalogOilButton } from "@/components/ui/KatalogOilButton";
+import { WaveButton } from "@/components/ui/WaveButton";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,9 +43,9 @@ export function Navbar() {
           <nav className="hidden items-center gap-7 md:flex">
             {[
               { label: "Produk", href: "/katalog" },
-              { label: "Tentang Kami", href: "#tentang-kami" },
-              { label: "Kemitraan", href: "#kemitraan" },
-              { label: "Kontak", href: "#kontak" },
+              { label: "Tentang Kami", href: "/#tentang-kami" },
+              { label: "Kemitraan", href: "/#kemitraan" },
+              { label: "Kontak", href: "/#kontak" },
             ].map((item) => (
               <Link
                 key={item.href}
@@ -60,7 +60,9 @@ export function Navbar() {
 
         {/* Kanan: Tombol Katalog & Ikon Pencarian */}
         <div className="flex items-center gap-5">
-          <KatalogOilButton />
+          <WaveButton href="/katalog" variant="terracotta">
+            Katalog Roti
+          </WaveButton>
 
           <button
             type="button"

@@ -109,10 +109,10 @@ function CursorNavButton({ onClick, label, children }: CursorNavButtonProps) {
                         : "rgba(243, 239, 230, 0.85)",
             }}
             className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-200 select-none ${isPressed
-                    ? "scale-90 border-navy text-cream"
-                    : isHovered
-                        ? "scale-105 border-terracotta text-cream"
-                        : "border-stone-400 text-charcoal"
+                ? "scale-90 border-navy text-cream"
+                : isHovered
+                    ? "scale-105 border-terracotta text-cream"
+                    : "border-stone-400 text-charcoal"
                 }`}
         >
             {children}
@@ -150,7 +150,7 @@ export function AboutSection() {
     const featuredReview = TESTIMONIALS[featuredIndex];
 
     return (
-        <section id="tentang-kami" className="w-full bg-cream text-charcoal">
+        <section id="tentang-kami" className="w-full bg-transparent text-charcoal">
             <style>{`
         @keyframes slide-ltr-smooth {
           0% {
@@ -211,20 +211,6 @@ export function AboutSection() {
 
             {/* BLOK 2: TESTIMONI ASIMETRIS */}
             <div className="relative w-full overflow-hidden">
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 hidden w-[620px] bg-repeat-y opacity-45 mix-blend-multiply lg:block xl:w-[780px]"
-                    style={{
-                        backgroundImage: "url('/images/patterns/backgroun23.jpg')",
-                        backgroundSize: "100% auto",
-                        backgroundPosition: "left top",
-                        WebkitMaskImage:
-                            "linear-gradient(to right, rgba(0,0,0,1) 32%, rgba(0,0,0,0) 92%)",
-                        maskImage:
-                            "linear-gradient(to right, rgba(0,0,0,1) 32%, rgba(0,0,0,0) 92%)",
-                    }}
-                />
-
                 <div className="relative z-10 mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
                     <div className="mb-14 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
                         <div className="flex items-start gap-6 lg:col-span-5">

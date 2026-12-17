@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { WaveButton } from "@/components/ui/WaveButton";
 
 export function CatalogHeader() {
     return (
@@ -10,7 +10,7 @@ export function CatalogHeader() {
                     {/* Tinggi dikunci lg:h-[300px] agar sejajar lurus dengan kotak judul tengah */}
                     <div className="h-60 w-full shrink-0 overflow-hidden bg-[#173657] lg:h-[300px]">
                         <img
-                            src="/images/catalog/header-rak.jpg"
+                            src="/images/catalog/header-pastry.jpg"
                             alt="Rak panggangan harian Coko Roti"
                             className="h-full w-full object-cover"
                         />
@@ -31,10 +31,10 @@ export function CatalogHeader() {
 
                         <Link
                             href="/"
-                            className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-gold transition-opacity hover:opacity-80"
                         >
-                            <ArrowLeft className="h-3.5 w-3.5" />
-                            <span>Kembali ke Beranda</span>
+                            <WaveButton href="/#navbar" variant="navy">
+                                Kembali Ke Beranda
+                            </WaveButton>
                         </Link>
                     </div>
                 </div>
@@ -72,7 +72,7 @@ export function CatalogHeader() {
                 {/* KOLOM KANAN (5 Kolom) */}
                 <div className="relative h-80 overflow-hidden bg-[#173657] lg:col-span-5 lg:h-full">
                     <img
-                        src="/images/catalog/header-pastry.jpg"
+                        src="/images/catalog/header-rak.jpg"
                         alt="Koleksi croissant dan pastry Coko Roti"
                         className="h-full w-full object-cover"
                     />

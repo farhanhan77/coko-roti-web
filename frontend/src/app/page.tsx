@@ -3,9 +3,11 @@ import { Hero } from "@/components/sections/Hero";
 import { CatalogMarquee } from "@/components/sections/CatalogMarquee";
 import { CategoryBento } from "@/components/sections/CategoryBento";
 import { AboutSection } from "@/components/sections/AboutSection";
+import { JournalSection } from "@/components/sections/JournalSection";
 import { PartnershipSection } from "@/components/sections/PartnershipSection";
 import { Footer } from "@/components/layout/Footer";
 import { Reveal } from "@/components/ui/Reveal";
+import { WaveButton } from "@/components/ui/WaveButton";
 
 const MARQUEE_TOP_ITEMS = [
   "PANGGANG SEGAR SETIAP PUKUL 03.00 WIB",
@@ -30,7 +32,9 @@ export default function HomePage() {
       <Reveal>
         <AboutSection />
       </Reveal>
-      {/* Kemitraan dan Footer tampil default tanpa animasi muncul */}
+      <Reveal>
+        <JournalSection />
+      </Reveal>
       <PartnershipSection />
       <Footer />
     </main>

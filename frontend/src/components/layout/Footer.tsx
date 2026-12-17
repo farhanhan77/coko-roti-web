@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { WaveButton } from "@/components/ui/WaveButton";
 
 export function Footer() {
     return (
@@ -64,10 +64,10 @@ export function Footer() {
                     <div className="flex md:justify-center">
                         <Link
                             href="/katalog"
-                            className="inline-flex items-center gap-2 rounded-full bg-cream px-6 py-2.5 text-[11px] font-bold uppercase tracking-widest text-charcoal transition-colors hover:bg-gold"
                         >
-                            <span>Buka Katalog Roti</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" />
+                            <WaveButton type="submit" variant="cream">
+                                Buka Katalog Roti
+                            </WaveButton>
                         </Link>
                     </div>
 
