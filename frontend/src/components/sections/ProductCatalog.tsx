@@ -193,15 +193,20 @@ export function ProductCatalog() {
     };
 
     const updateCart = (id: string, delta: number) => {
-        setCart((prev) => {
-            const nextQty = (prev[id] || 0) + delta;
-            if (nextQty <= 0) {
-                const copy = { ...prev };
-                delete copy[id];
-                return copy;
-            }
-            return { ...prev, [id]: nextQty };
-        });
+        const nextQty = (cart[id] || 0) + delta;
+        const nextCart = { ...cart };
+
+        if (nextQty <= 0) {
+            delete nextCart[id];
+        } else {
+            nextCart[id] = nextQty;
+        }
+
+        setCart(nextCart);
+        if (typeof window !== "undefined") {
+            window.localStorage.setItem("coko_roti_cart", JSON.stringify(nextCart));
+            window.dispatchEvent(new Event("coko-cart-updated"));
+        }
     };
 
     const totalItems = Object.values(cart).reduce((a, b) => a + b, 0);
@@ -253,8 +258,8 @@ export function ProductCatalog() {
                                 type="button"
                                 onClick={() => setActiveCatIndex(idx)}
                                 className={`group flex flex-col items-center justify-between border p-5 transition-all duration-300 ${isActive
-                                        ? "border-navy bg-navy text-cream -translate-y-1"
-                                        : "border-stone-300 bg-white text-warm-gray hover:border-navy hover:bg-navy/5"
+                                    ? "border-navy bg-navy text-cream -translate-y-1"
+                                    : "border-stone-300 bg-white text-warm-gray hover:border-navy hover:bg-navy/5"
                                     }`}
                             >
                                 <div className="flex h-16 w-16 items-center justify-center overflow-hidden">
@@ -266,8 +271,8 @@ export function ProductCatalog() {
                                 </div>
                                 <span
                                     className={`mt-3.5 text-xs font-extrabold uppercase tracking-wider transition-colors duration-300 ${isActive
-                                            ? "text-cream"
-                                            : "text-warm-gray group-hover:text-navy"
+                                        ? "text-cream"
+                                        : "text-warm-gray group-hover:text-navy"
                                         }`}
                                 >
                                     {cat.label}
@@ -296,8 +301,8 @@ export function ProductCatalog() {
                                 onClick={() => setActiveCatIndex(idx)}
                                 aria-label={`Pilih kategori ${cat.label}`}
                                 className={`h-2 transition-all duration-300 ${idx === activeCatIndex
-                                        ? "w-5 bg-navy"
-                                        : "w-2 border border-navy/50 bg-transparent hover:bg-navy/30"
+                                    ? "w-5 bg-navy"
+                                    : "w-2 border border-navy/50 bg-transparent hover:bg-navy/30"
                                     }`}
                             />
                         ))}
@@ -352,16 +357,16 @@ export function ProductCatalog() {
                             <article
                                 key={product.id}
                                 className={`group cursor-hand-yellow relative flex flex-col justify-between overflow-hidden border bg-white p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-navy hover:text-cream ${isSelected
-                                        ? "border-navy text-cream"
-                                        : "border-stone-300 text-charcoal"
+                                    ? "border-navy text-cream"
+                                    : "border-stone-300 text-charcoal"
                                     }`}
                             >
                                 {/* Lapisan Gelombang Biru Navy Naik dari Bawah ke Atas */}
                                 <span
                                     aria-hidden="true"
                                     className={`pointer-events-none absolute inset-x-0 bottom-0 h-full text-navy transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${isSelected
-                                            ? "translate-y-0 opacity-100"
-                                            : "translate-y-[calc(100%+32px)] opacity-0 group-hover:translate-y-0 group-hover:opacity-100"
+                                        ? "translate-y-0 opacity-100"
+                                        : "translate-y-[calc(100%+32px)] opacity-0 group-hover:translate-y-0 group-hover:opacity-100"
                                         }`}
                                 >
                                     <svg
@@ -398,8 +403,8 @@ export function ProductCatalog() {
                                             onClick={() => setSelectedProduct(product)}
                                             aria-label={`Detail ${product.name}`}
                                             className={`p-1.5 transition-colors duration-300 ${isSelected
-                                                    ? "bg-white/15 text-cream hover:bg-white/25"
-                                                    : "bg-cream text-charcoal group-hover:bg-white/15 group-hover:text-cream"
+                                                ? "bg-white/15 text-cream hover:bg-white/25"
+                                                : "bg-cream text-charcoal group-hover:bg-white/15 group-hover:text-cream"
                                                 }`}
                                         >
                                             <Eye className="h-3.5 w-3.5" />
@@ -412,8 +417,8 @@ export function ProductCatalog() {
                                         <span className="font-bold">{product.rating}</span>
                                         <span
                                             className={`text-[11px] transition-colors duration-300 ${isSelected
-                                                    ? "text-cream/80"
-                                                    : "text-warm-gray group-hover:text-cream/80"
+                                                ? "text-cream/80"
+                                                : "text-warm-gray group-hover:text-cream/80"
                                                 }`}
                                         >
                                             • per {product.unit}
@@ -422,8 +427,8 @@ export function ProductCatalog() {
 
                                     <p
                                         className={`mt-2.5 text-xs leading-relaxed transition-colors duration-300 ${isSelected
-                                                ? "text-cream/90"
-                                                : "text-warm-gray group-hover:text-cream/90"
+                                            ? "text-cream/90"
+                                            : "text-warm-gray group-hover:text-cream/90"
                                             }`}
                                     >
                                         {product.shortDesc}
@@ -488,10 +493,25 @@ export function ProductCatalog() {
                         <button
                             type="button"
                             onClick={handleWhatsAppCheckout}
-                            className="inline-flex items-center gap-2 bg-gold px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-charcoal transition-opacity hover:opacity-90"
+                            className="group relative inline-flex items-center gap-2 overflow-hidden bg-gold px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-charcoal transition-colors duration-300 hover:text-navy"
                         >
-                            <Send className="h-3.5 w-3.5" />
-                            <span>Pesan via WhatsApp</span>
+                            {/* Lapisan Gelombang Cream Naik dari Bawah */}
+                            <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-x-0 bottom-0 h-full translate-y-[calc(100%+32px)] text-cream opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
+                            >
+                                <svg
+                                    viewBox="0 0 240 28"
+                                    preserveAspectRatio="none"
+                                    className="absolute -top-6 left-0 h-7 w-full fill-current"
+                                >
+                                    <path d="M0,20 C24,2 48,26 76,12 C104,0 132,24 162,10 C190,-2 218,22 240,14 L240,28 L0,28 Z" />
+                                </svg>
+                                <span className="block h-full w-full bg-current" />
+                            </span>
+
+                            <Send className="relative z-10 h-3.5 w-3.5" />
+                            <span className="relative z-10">Pesan via WhatsApp</span>
                         </button>
                     </div>
                 </div>

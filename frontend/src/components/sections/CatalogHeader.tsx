@@ -29,13 +29,10 @@ export function CatalogHeader() {
                             </p>
                         </div>
 
-                        <Link
-                            href="/"
-                        >
-                            <WaveButton href="/#navbar" variant="navy">
-                                Kembali Ke Beranda
-                            </WaveButton>
-                        </Link>
+
+                        <WaveButton href="/#navbar" variant="navy">
+                            Kembali Ke Beranda
+                        </WaveButton>
                     </div>
                 </div>
 
